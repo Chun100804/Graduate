@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#eff5ed" />
+    <meta name="description" content="A graduation day, made even more special with the people who made it possible." />
+    <title>Graduation Invitation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <nav class="navigation container" aria-label="Điều hướng chính">
+          <a class="brand" href="#invite" aria-label="Về đầu trang">
+            <span class="brand-mark" id="brand-mark">G</span>
+          </a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Mở menu">
+            <span></span><span></span>
+          </button>
+          <div class="nav-links" id="nav-links">
+            <a href="#invite">Lời mời</a>
+            <a href="#info">Thông tin</a>
+            <a href="#schedule">Lịch trình</a>
+            <a href="#location">Địa điểm</a>
+            <a href="#contact">Liên hệ</a>
+          </div>
+          <a class="nav-date" href="#schedule" id="nav-year"></a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero container section-anchor" id="invite">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span id="hero-eyebrow"></span></p>
+            <p class="hero-intro" id="hero-intro"></p>
+            <h1>Lễ tốt nghiệp<br /><em id="hero-name"></em></h1>
+            <p class="hero-quote" id="hero-quote"></p>
+            <a class="button button-primary" href="#info"><span>Mở thiệp</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+            <div class="hero-footnote"><span class="footnote-line"></span><span id="hero-footnote"></span></div>
+          </div>
+
+          <div class="invitation-wrap" aria-label="Thiệp mời tốt nghiệp">
+            <span class="tape tape-top" id="tape-class"></span>
+            <span class="tape tape-side" id="tape-finally"></span>
+            <article class="invitation-card">
+              <span class="card-corner corner-top-left"></span>
+              <span class="card-corner corner-top-right"></span>
+              <span class="card-corner corner-bottom-left"></span>
+              <span class="card-corner corner-bottom-right"></span>
+              <div class="card-topline"><span id="card-university"></span><span class="card-star" aria-hidden="true">✳</span><span id="card-year"></span></div>
+              <div class="portrait-frame">
+                <img id="graduate-portrait" alt="" />
+                <span class="portrait-caption" id="portrait-caption"></span>
+              </div>
+              <p class="card-kicker" id="card-ceremony"></p>
+              <h2 class="card-name" id="card-name"></h2>
+              <div class="card-rule"><span>✦</span></div>
+              <div class="card-event"><span class="event-label">THỜI GIAN</span><span id="card-date"></span></div>
+              <div class="card-event"><span class="event-label">ĐỊA ĐIỂM</span><span id="card-venue"></span></div>
+              <span class="card-bottom-mark" id="card-footer"></span>
+            </article>
+            <span class="invitation-shadow" aria-hidden="true"></span>
+          </div>
+          <a class="scroll-cue" href="#info" aria-label="Cuộn xuống"><span></span></a>
+        </section>
+
+        <section class="letter-section section-anchor" id="info">
+          <div class="container letter-layout">
+            <div class="section-label"><span class="section-index">01</span><span class="section-rule"></span><span>THƯ MỜI</span></div>
+            <div class="letter-content">
+              <p class="overline" id="letter-salutation"></p>
+              <h2 id="letter-heading"></h2>
+              <div class="letter-copy" id="letter-message"></div>
+              <p class="signature" id="letter-signature"></p>
+            </div>
+            <span class="letter-decoration" aria-hidden="true">✳</span>
+          </div>
+        </section>
+
+        <section class="schedule-section section-anchor" id="schedule">
+          <div class="container">
+            <div class="section-heading">
+              <div>
+                <div class="section-label"><span class="section-index">02</span><span class="section-rule"></span><span>HẸN GẶP BẠN</span></div>
+                <h2>Ngày trọng đại<br /><em>và lịch trình</em></h2>
+              </div>
+              <p class="schedule-note" id="schedule-note"></p>
+            </div>
+            <div class="schedule-layout">
+              <div class="date-panel">
+                <span class="date-weekday" id="date-weekday"></span>
+                <span class="date-day" id="date-day"></span>
+                <span class="date-month-year" id="date-month-year"></span>
+                <span class="date-flower" aria-hidden="true">✳</span>
+                <span class="date-time" id="date-time"></span>
+              </div>
+              <div class="timeline" id="timeline"></div>
+            </div>
+            <p class="after-note"><span aria-hidden="true">✳</span><span id="after-note-text"></span></p>
+          </div>
+        </section>
+
+        <section class="location-section section-anchor" id="location">
+          <div class="container location-layout">
+            <div class="location-copy">
+              <div class="section-label"><span class="section-index">03</span><span class="section-rule"></span><span>HẸN BẠN TẠI</span></div>
+              <h2 id="venue-name"></h2>
+              <p class="location-address" id="venue-address"></p>
+              <a class="button button-outline" id="map-link" target="_blank" rel="noopener noreferrer"><span>Mở Google Maps</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+              <p class="location-extra" id="venue-note"></p>
+            </div>
+            <a class="map-art" id="map-art-link" target="_blank" rel="noopener noreferrer" aria-label="Mở bản đồ địa điểm">
+              <div class="map-grid" aria-hidden="true"></div>
+              <svg class="map-lines" viewBox="0 0 560 390" fill="none" aria-hidden="true">
+                <path d="M-20 90C65 105 59 34 150 44s78 74 157 39 102-34 154 3 81 20 122 1" />
+                <path d="M-30 252c70-20 116-89 191-58s86 82 164 57 103-72 158-42 71 60 108 32" />
+                <path d="M104-30c-10 73 42 100 19 167s-53 93-15 145 32 78 7 125" />
+                <path d="M371-25c-34 53-18 104 17 141s57 56 26 113-27 90 6 169" />
+                <path d="M-15 326c92-31 137 7 225-19s140-22 187 9 104 44 187 15" />
+              </svg>
+              <span class="map-route" aria-hidden="true"></span>
+              <span class="map-pin" aria-hidden="true"><span>✳</span></span>
+              <span class="map-caption"><span class="map-caption-dot"></span><span id="map-caption"></span></span>
+              <span class="map-coordinates" id="map-coordinates"></span>
+            </a>
+          </div>
+        </section>
+
+        <section class="countdown-section">
+          <div class="container countdown-layout">
+            <div class="countdown-copy"><p class="overline" id="countdown-kicker"></p><h2><span id="countdown-title"></span><br /><em id="countdown-title-emphasis"></em></h2></div>
+            <div class="countdown" aria-label="Thời gian đếm ngược">
+              <div class="countdown-unit"><span id="count-days">00</span><small>NGÀY</small></div>
+              <span class="countdown-colon">:</span>
+              <div class="countdown-unit"><span id="count-hours">00</span><small>GIỜ</small></div>
+              <span class="countdown-colon">:</span>
+              <div class="countdown-unit"><span id="count-minutes">00</span><small>PHÚT</small></div>
+              <span class="countdown-colon">:</span>
+              <div class="countdown-unit"><span id="count-seconds">00</span><small>GIÂY</small></div>
+            </div>
+            <p class="countdown-finished" id="countdown-finished" hidden></p>
+            <div class="utility-actions">
+              <button class="button button-light" id="calendar-button" type="button"><span aria-hidden="true">＋</span><span>Lưu vào lịch</span></button>
+              <button class="button button-quiet" id="share-button" type="button"><span aria-hidden="true">↗</span><span>Chia sẻ thiệp</span></button>
+              <span class="action-status" id="action-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="contact-section section-anchor" id="contact">
+          <div class="container contact-layout">
+            <div>
+              <div class="section-label"><span class="section-index">04</span><span class="section-rule"></span><span>GIỮ LIÊN LẠC</span></div>
+              <h2 id="contact-heading"></h2>
+              <p class="contact-copy" id="contact-copy"></p>
+            </div>
+            <div class="contact-links" id="contact-links"></div>
+          </div>
+          <footer class="container site-footer">
+            <a class="footer-brand" href="#invite" id="footer-brand"></a>
+            <p id="footer-thanks"></p>
+            <a href="#invite" class="back-to-top">Về đầu trang ↑</a>
+          </footer>
+        </section>
+      </main>
+    </div>
+    <canvas class="snowfall" id="snowfall" aria-hidden="true"></canvas>
+    <div class="mascot-dock" id="mascot-dock" role="group" aria-label="Linh vật chúc mừng"></div>
+    <button class="mascot-toggle" id="mascot-toggle" type="button" aria-controls="mascot-dock" aria-pressed="true">
+      Ẩn linh vật
+    </button>
+  </body>
+</html>
