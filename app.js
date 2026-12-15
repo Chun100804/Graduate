@@ -63,26 +63,61 @@
   setText("date-weekday", dateParts.weekday);
   setText("date-day", dateParts.day);
   setText("date-month-year", dateParts.monthYear);
-  setText("date-time", `${displayTime} · ${event.timeZone}`);
-  event.schedule.forEach((item) => {
-    const entry = document.createElement("article");
-    entry.className = "timeline-item";
-    const time = document.createElement("time");
-    time.className = "timeline-time";
-    time.textContent = item.time;
-    const marker = document.createElement("span");
-    marker.className = "timeline-marker";
-    marker.setAttribute("aria-hidden", "true");
-    const content = document.createElement("div");
-    content.className = "timeline-content";
-    const title = document.createElement("h3");
-    title.textContent = item.title;
-    const description = document.createElement("p");
-    description.textContent = item.description;
-    content.append(title, description);
-    entry.append(time, marker, content);
-    byId("timeline").append(entry);
-  });
+  setText("date-time", `${displayTime}${event.showTimeZone ? ` · ${event.timeZone}` : ""}`);
+  if (!["single", "timeline"].includes(event.scheduleMode)) {
+    throw new Error('graduationConfig.event.scheduleMode must be "single" or "timeline".');
+  }
+  if (!Array.isArray(event.schedule) || event.schedule.length === 0) {
+    throw new Error("graduationConfig.event.schedule must contain at least one item.");
+  }
+
+  const [featuredSchedule] = event.schedule;
+  const scheduleMiniCard = byId("schedule-mini-card");
+  const timeline = byId("timeline");
+  scheduleMiniCard.hidden = event.scheduleMode !== "single";
+  timeline.hidden = event.scheduleMode === "single";
+  if (event.scheduleMode === "single") {
+    setText("schedule-mini-time", featuredSchedule.time);
+    setText("schedule-mini-title", featuredSchedule.title);
+    setText("schedule-mini-description", featuredSchedule.description);
+  } else {
+    event.schedule.forEach((item) => {
+      const entry = document.createElement("article");
+      entry.className = "timeline-item";
+      const time = document.createElement("time");
+      time.className = "timeline-time";
+      time.textContent = item.time;
+      const marker = document.createElement("span");
+      marker.className = "timeline-marker";
+      marker.setAttribute("aria-hidden", "true");
+      const content = document.createElement("div");
+      content.className = "timeline-content";
+      const title = document.createElement("h3");
+      title.textContent = item.title;
+      const description = document.createElement("p");
+      description.textContent = item.description;
+      content.append(title, description);
+      entry.append(time, marker, content);
+      timeline.append(entry);
+    });
+  }
+  const renderScheduleMascot = (id, reminder) => {
+    const container = byId(id);
+    if (!reminder) {
+      container.hidden = true;
+      return;
+    }
+    const image = document.createElement("img");
+    image.src = reminder.image;
+    image.alt = "";
+    const message = document.createElement("span");
+    message.className = "schedule-mascot-bubble";
+    message.textContent = reminder.message;
+    container.append(image, message);
+    container.hidden = false;
+  };
+  renderScheduleMascot("date-mascot-reminder", event.scheduleMascots?.date);
+  renderScheduleMascot("time-mascot-reminder", event.scheduleMascots?.time);
   setText("after-note-text", event.postCeremonyNote);
 
   setText("venue-name", venue.name);
@@ -143,7 +178,7 @@
     let snowflakes = [];
     let snowFrame = 0;
     let previousSnowFrame = 0;
-    const snowColor = getComputedStyle(snowfallCanvas).getPropertyValue("--snow-color").trim() || "#66c7df";
+    const snowColor = getComputedStyle(snowfallCanvas).getPropertyValue("--snow-color").trim() || "#3B82F6";
     const resizeSnowfall = () => {
       width = window.innerWidth;
       height = window.innerHeight;
@@ -161,7 +196,7 @@
         phase: Math.random() * Math.PI * 2,
         rotation: Math.random() * Math.PI,
         spin: -0.25 + Math.random() * 0.5,
-        opacity: 0.38 + Math.random() * 0.38,
+        opacity: 0.35 + Math.random() * 0.15,
       }));
     };
     const animateSnowfall = (timestamp) => {
@@ -187,7 +222,7 @@
         snowContext.strokeStyle = snowColor;
         snowContext.lineWidth = Math.max(0.7, flake.radius * 0.22);
         snowContext.lineCap = "round";
-        snowContext.shadowColor = "rgba(77, 174, 206, .28)";
+        snowContext.shadowColor = "rgba(59, 130, 246, .25)";
         snowContext.shadowBlur = 3;
         snowContext.beginPath();
         for (let arm = 0; arm < 6; arm += 1) {
@@ -390,6 +425,7 @@
       messageIndex: 0,
       timeout: 0,
       paused: false,
+      cheerMotionClass: index === 2 ? "is-running" : "is-hopping",
     };
   });
 
@@ -404,11 +440,13 @@
   const cheer = (mascot) => {
     mascot.bubble.textContent = mascot.item.messages[mascot.messageIndex % mascot.item.messages.length];
     mascot.messageIndex += 1;
-    mascot.button.classList.remove("is-cheering", "is-hopping");
+    mascot.button.classList.remove("is-cheering", "is-hopping", "is-running");
     window.clearTimeout(mascot.timeout);
-    window.requestAnimationFrame(() => mascot.button.classList.add("is-cheering", "is-hopping"));
+    window.requestAnimationFrame(() => {
+      mascot.button.classList.add("is-cheering", mascot.cheerMotionClass);
+    });
     mascot.timeout = window.setTimeout(() => {
-      mascot.button.classList.remove("is-cheering", "is-hopping");
+      mascot.button.classList.remove("is-cheering", mascot.cheerMotionClass);
     }, 1900);
   };
   mascots.forEach((mascot) => {
@@ -448,7 +486,7 @@
         ? Math.min(maxX, Math.max(minX, maxX * 0.48))
         : maxX;
       mascot.x = Math.max(minX, Math.min(mascot.x, laneMax));
-      mascot.x += mascot.direction * (46 + index * 4) * (elapsed / 1000);
+      mascot.x += mascot.direction * (18 + index * 2) * (elapsed / 1000);
       if (mascot.x >= laneMax || mascot.x <= minX) {
         mascot.x = Math.max(minX, Math.min(mascot.x, laneMax));
         mascot.direction *= -1;
