@@ -229,15 +229,15 @@ h1, h2, h3, p { margin-top: 0; }
 .button-outline { min-height: 44px; border-color: rgba(183,200,170,.48); color: #d8dfd1; }
 .button-outline:hover { border-color: var(--mint); background: rgba(183,200,170,.1); }
 .location-extra { margin: 17px 0 0; color: #87948c; font: italic 12px var(--serif); }
-.map-art { position: relative; display: block; min-height: 330px; overflow: hidden; border: 1px solid rgba(183,200,170,.21); background: radial-gradient(ellipse at 48% 47%, rgba(108,139,112,.17), transparent 16rem), #16262a; }
-.map-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(185,206,175,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(185,206,175,.045) 1px, transparent 1px); background-size: 31px 31px; mask-image: radial-gradient(ellipse at center, black 30%, transparent 90%); }
-.map-lines { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; stroke: #718879; stroke-width: 1; }
-.map-route { position: absolute; top: 48%; left: 15%; width: 69%; height: 1px; border-top: 1px dashed rgba(190,211,176,.62); transform: rotate(-16deg); }
-.map-pin { position: absolute; top: 37%; left: 50%; display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid rgba(202,221,192,.58); border-radius: 50% 50% 50% 4px; color: #23342b; background: var(--mint); box-shadow: 0 0 0 8px rgba(183,200,170,.09), 0 0 35px rgba(183,200,170,.28); font-size: 18px; transform: rotate(-45deg); }
+.map-art { position: relative; display: block; min-height: 330px; overflow: hidden; border: 1px solid rgba(255,255,255,.36); background: #425f4e; }
+.map-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; transition: transform 450ms ease; }
+.map-art:hover .map-photo { transform: scale(1.035); }
+.map-art::after { position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, rgba(17,34,27,.03) 28%, rgba(17,34,27,.55)); content: ""; }
+.map-pin { position: absolute; z-index: 2; top: 37%; left: 50%; display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid rgba(202,221,192,.58); border-radius: 50% 50% 50% 4px; color: #23342b; background: var(--mint); box-shadow: 0 0 0 8px rgba(183,200,170,.09), 0 0 35px rgba(183,200,170,.28); font-size: 18px; transform: rotate(-45deg); }
 .map-pin span { transform: rotate(45deg); }
-.map-caption { position: absolute; bottom: 20px; left: 20px; display: flex; align-items: center; gap: 9px; color: #d9e0d3; font-size: 10px; }
+.map-caption { position: absolute; z-index: 2; bottom: 20px; left: 20px; display: flex; align-items: center; gap: 9px; padding: 9px 11px; border-radius: 2px; color: #fff; background: rgba(36,59,46,.78); font-size: 10px; }
 .map-caption-dot { width: 5px; height: 5px; }
-.map-coordinates { position: absolute; right: 18px; bottom: 20px; color: #899a8d; font-size: 7px; letter-spacing: .1em; }
+.map-coordinates { position: absolute; z-index: 2; right: 18px; bottom: 20px; color: #fff; font-size: 7px; letter-spacing: .1em; }
 
 .countdown-section { padding: 77px 0 74px; background: radial-gradient(ellipse at 50% 110%, rgba(114,142,113,.17), transparent 42rem), #0d171d; }
 .countdown-layout { display: grid; grid-template-columns: .7fr 1fr; align-items: center; column-gap: 9%; }
@@ -442,12 +442,8 @@ body::before { opacity: .045; }
 .location-address, .location-extra { color: #6b8073; }
 .button-outline { border-color: rgba(94, 139, 111, .46); color: #456b55; }
 .button-outline:hover { border-color: #6d9e85; background: rgba(111, 158, 133, .1); }
-.map-art { border-color: rgba(102, 148, 117, .25); background: radial-gradient(ellipse at 48% 47%, rgba(179, 213, 183, .44), transparent 16rem), #edf4e9; }
-.map-grid { background-image: linear-gradient(rgba(99, 145, 114, .09) 1px, transparent 1px), linear-gradient(90deg, rgba(99, 145, 114, .09) 1px, transparent 1px); }
-.map-lines { opacity: .55; stroke: #87aa91; }
-.map-route { border-color: rgba(111, 158, 126, .7); }
+.map-art { border-color: rgba(102, 148, 117, .35); }
 .map-pin { border-color: rgba(98, 147, 112, .45); color: #fff; background: #82ae8d; box-shadow: 0 0 0 8px rgba(146, 190, 151, .13), 0 0 35px rgba(123, 170, 134, .25); }
-.map-caption { color: #496d58; }
 .map-caption-dot { background: #7aab88; box-shadow: 0 0 12px rgba(110, 169, 127, .5); }
 .map-coordinates { color: #718d79; }
 .countdown-section { background: radial-gradient(ellipse at 50% 110%, rgba(222, 231, 195, .62), transparent 42rem), #f6f2e5; }

@@ -90,6 +90,9 @@
   setText("venue-note", venue.note);
   setText("map-caption", venue.mapCaption);
   setText("map-coordinates", venue.coordinatesLabel);
+  const venuePhoto = byId("venue-photo");
+  venuePhoto.src = venue.imageUrl;
+  venuePhoto.alt = venue.imageAlt;
   byId("map-coordinates").hidden = !venue.coordinatesLabel;
   [byId("map-link"), byId("map-art-link")].forEach((link) => {
     link.href = venue.mapUrl;

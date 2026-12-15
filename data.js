@@ -49,6 +49,8 @@ window.graduationConfig = {
     note: "Hẹn gặp bạn tại buổi lễ!",
     mapUrl: "https://maps.app.goo.gl/3R1Zd1hA9uiVBBLJ7",
     mapCaption: "Hội trường E3-05.01 · HUTECH",
+    imageUrl: "./417069-dji_0838-hdr.jpg",
+    imageAlt: "Toàn cảnh khuôn viên Thu Duc Campus – HUTECH",
     coordinatesLabel: "",
   },
   contact: {
